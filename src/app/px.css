@@ -1,0 +1,170 @@
+/* PokéKrillion pixel UI kit. Import once from globals.css:  @import "./px.css";
+   Rules: 3px outlines, hard shadows, no blur, no gradients, no rounded corners.
+   Corners are "notched" automatically because the outline is four straight shadows. */
+
+:root {
+  --ink: #0c1230;        /* outlines, input wells */
+  --slate: #1c2850;      /* panel body */
+  --slate-hi: #384a86;   /* top bevel */
+  --slate-lo: #141c44;   /* bottom bevel */
+  --bone: #e9eef6;       /* text (cool off-white) */
+  --bone-dim: #a3b0cf;   /* secondary text */
+
+  /* Ball colours: the only accents. Used for actions and tiers. */
+  --ball-red: #c92d35;
+  --ball-red-lo: #8f1e26;
+  --ball-blue: #3a78d1;
+  --ball-yellow: #f2c53d;
+  --ball-purple: #8c4fc9;
+  --ball-black: #2b2b36;
+  --ball-gold: #d9a93a;
+  --grass: #589d59;
+
+  --drop: 6px 9px 0 0 rgb(12 18 48 / 0.5);
+  --font-body: var(--font-pixelify), ui-monospace, monospace;
+  --font-label: var(--font-silkscreen), var(--font-pixelify), monospace;
+}
+
+::selection { background: var(--ball-yellow); color: var(--ink); }
+
+.px-text { font-family: var(--font-body); font-size: 18px; line-height: 28px; }
+.px-label { font-family: var(--font-label); font-size: 12px; line-height: 16px; letter-spacing: 0.04em; }
+.px-dim { color: var(--bone-dim); }
+
+/* ---------- Panel ---------- */
+.px-box {
+  position: relative;
+  background: var(--slate);
+  color: var(--bone);
+  padding: 12px 16px;
+  box-shadow:
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink),
+    -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    inset 0 3px 0 0 var(--slate-hi),
+    inset 0 -3px 0 0 var(--slate-lo),
+    var(--drop);
+}
+.px-box--well { background: var(--ink); box-shadow:
+    0 -3px 0 0 var(--slate-hi), 0 3px 0 0 var(--slate-hi),
+    -3px 0 0 0 var(--slate-hi), 3px 0 0 0 var(--slate-hi); }
+
+/* ---------- Button ---------- */
+.px-btn {
+  --btn-bg: var(--slate);
+  --btn-hi: var(--slate-hi);
+  --btn-lo: var(--slate-lo);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--bone);
+  background: var(--btn-bg);
+  padding: 8px 18px;
+  border: 0;
+  cursor: pointer;
+  transition: transform 60ms steps(2);
+  box-shadow:
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink),
+    -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    inset 0 3px 0 0 var(--btn-hi),
+    inset 0 -3px 0 0 var(--btn-lo),
+    var(--drop);
+}
+.px-btn--go { --btn-bg: var(--ball-red); --btn-hi: #e5565d; --btn-lo: var(--ball-red-lo); }
+.px-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink),
+    -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    inset 0 3px 0 0 var(--btn-lo),
+    inset 0 -3px 0 0 var(--btn-bg),
+    3px 4px 0 0 rgb(12 18 48 / 0.5);
+}
+.px-btn:disabled { --btn-bg: #363f66; --btn-hi: #454f7a; --btn-lo: #2a3254; color: #8590b4; cursor: not-allowed; }
+
+/* Visible keyboard focus everywhere */
+.px-btn:focus-visible, .px-input:focus-visible, .px-tab:focus-visible, .px-option:focus-visible {
+  outline: 3px solid var(--ball-yellow);
+  outline-offset: 4px;
+}
+
+/* ---------- Menu cursor (stepped triangle) ---------- */
+.px-cursor::before {
+  content: "";
+  display: inline-block;
+  width: 12px; height: 18px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  background: currentColor;
+  clip-path: polygon(0 0, 33% 0, 33% 17%, 66% 17%, 66% 33%, 100% 33%, 100% 67%, 66% 67%, 66% 83%, 33% 83%, 33% 100%, 0 100%);
+}
+
+/* ---------- Mode tabs ---------- */
+.px-tab {
+  font-family: var(--font-body); font-weight: 600; font-size: 18px; line-height: 24px;
+  color: var(--bone-dim); background: transparent; border: 0; padding: 6px 12px; cursor: pointer;
+}
+.px-tab[aria-selected="true"] { color: var(--bone); }
+.px-tab:not([aria-selected="true"])::before { content: ""; display: inline-block; width: 12px; margin-right: 8px; }
+.px-tab[aria-selected="true"]::before {
+  content: ""; display: inline-block; width: 12px; height: 18px; margin-right: 8px; vertical-align: -2px;
+  background: var(--ball-yellow);
+  clip-path: polygon(0 0, 33% 0, 33% 17%, 66% 17%, 66% 33%, 100% 33%, 100% 67%, 66% 67%, 66% 83%, 33% 83%, 33% 100%, 0 100%);
+}
+
+/* ---------- Input + suggestion list ---------- */
+.px-input {
+  width: 100%;
+  font-family: var(--font-body); font-size: 20px; line-height: 28px;
+  color: var(--bone); background: var(--ink);
+  padding: 10px 14px; border: 0; border-radius: 0;
+  caret-color: var(--ball-yellow);
+  caret-shape: block;
+  box-shadow:
+    0 -3px 0 0 var(--slate-hi), 0 3px 0 0 var(--slate-hi),
+    -3px 0 0 0 var(--slate-hi), 3px 0 0 0 var(--slate-hi),
+    inset 3px 3px 0 0 #080c22;
+}
+.px-input::placeholder { color: var(--bone-dim); opacity: 0.8; }
+.px-option { display: flex; align-items: center; width: 100%; text-align: left; padding: 4px 12px 4px 28px; color: var(--bone); background: transparent; border: 0; cursor: pointer; font-family: var(--font-body); font-size: 18px; line-height: 28px; }
+.px-option[aria-selected="true"] { color: var(--ball-yellow); padding-left: 8px; }
+.px-option[aria-selected="true"]::before {
+  content: ""; width: 12px; height: 18px; margin-right: 8px; background: currentColor;
+  clip-path: polygon(0 0, 33% 0, 33% 17%, 66% 17%, 66% 33%, 100% 33%, 100% 67%, 66% 67%, 66% 83%, 33% 83%, 33% 100%, 0 100%);
+}
+
+/* ---------- Segmented meter (timer, progress) ---------- */
+.px-meter { display: flex; gap: 3px; padding: 3px; background: var(--ink); width: 100%; box-shadow: 0 0 0 3px var(--slate-hi); }
+.px-seg { flex: 1; height: 10px; background: #080c22; }
+.px-seg[data-on="true"] { background: var(--grass); }
+.px-meter[data-level="mid"] .px-seg[data-on="true"] { background: var(--ball-yellow); }
+.px-meter[data-level="low"] .px-seg[data-on="true"] { background: var(--ball-red); }
+
+/* ---------- Dialogue box ---------- */
+.px-dialog { min-height: 112px; padding: 16px 20px 16px; cursor: pointer; }
+.px-dialog-text { position: relative; margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 28px; text-wrap: pretty; }
+.px-ghost { visibility: hidden; }
+.px-typed { position: absolute; inset: 0; }
+.px-more {
+  position: absolute; right: 16px; bottom: 12px; width: 14px; height: 10px; background: var(--bone);
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 80% 30%, 80% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 20% 60%, 20% 30%, 0 30%);
+  animation: px-blink 900ms steps(1) infinite;
+}
+@keyframes px-blink { 50% { opacity: 0; } }
+
+/* ---------- Wordmark ---------- */
+.px-wordmark {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-body); font-weight: 700; font-size: 32px; line-height: 1; color: var(--bone);
+  text-shadow:
+     3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 3px 0 var(--ink), 0 -3px 0 var(--ink),
+     3px 3px 0 var(--ink), -3px -3px 0 var(--ink), 3px -3px 0 var(--ink), -3px 3px 0 var(--ink),
+     0 6px 0 var(--ink), 3px 6px 0 var(--ink), -3px 6px 0 var(--ink);
+}
+
+.px-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .px-btn { transition: none; }
+  .px-more { animation: none; }
+}
