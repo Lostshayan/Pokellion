@@ -27,8 +27,8 @@
 
 ::selection { background: var(--ball-yellow); color: var(--ink); }
 
-.px-text { font-family: var(--font-body); font-size: 18px; line-height: 28px; }
-.px-label { font-family: var(--font-label); font-size: 12px; line-height: 16px; letter-spacing: 0.04em; }
+.px-text { font-family: var(--font-body); font-size: 24px; line-height: 30px; }
+.px-label { font-family: var(--font-label); font-size: 14px; line-height: 20px; letter-spacing: 0.04em; }
 .px-dim { color: var(--bone-dim); }
 
 /* ---------- Panel ---------- */
@@ -55,8 +55,8 @@
   --btn-lo: var(--slate-lo);
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 18px;
-  line-height: 24px;
+  font-size: 22px;
+  line-height: 26px;
   color: var(--bone);
   background: var(--btn-bg);
   padding: 8px 18px;
@@ -101,7 +101,7 @@
 
 /* ---------- Mode tabs ---------- */
 .px-tab {
-  font-family: var(--font-body); font-weight: 600; font-size: 18px; line-height: 24px;
+  font-family: var(--font-body); font-weight: 600; font-size: 22px; line-height: 26px;
   color: var(--bone-dim); background: transparent; border: 0; padding: 6px 12px; cursor: pointer;
 }
 .px-tab[aria-selected="true"] { color: var(--bone); }
@@ -115,7 +115,7 @@
 /* ---------- Input + suggestion list ---------- */
 .px-input {
   width: 100%;
-  font-family: var(--font-body); font-size: 20px; line-height: 28px;
+  font-family: var(--font-body); font-size: 26px; line-height: 32px;
   color: var(--bone); background: var(--ink);
   padding: 10px 14px; border: 0; border-radius: 0;
   caret-color: var(--ball-yellow);
@@ -126,7 +126,7 @@
     inset 3px 3px 0 0 #080c22;
 }
 .px-input::placeholder { color: var(--bone-dim); opacity: 0.8; }
-.px-option { display: flex; align-items: center; width: 100%; text-align: left; padding: 4px 12px 4px 28px; color: var(--bone); background: transparent; border: 0; cursor: pointer; font-family: var(--font-body); font-size: 18px; line-height: 28px; }
+.px-option { display: flex; align-items: center; width: 100%; text-align: left; padding: 4px 12px 4px 28px; color: var(--bone); background: transparent; border: 0; cursor: pointer; font-family: var(--font-body); font-size: 22px; line-height: 30px; }
 .px-option[aria-selected="true"] { color: var(--ball-yellow); padding-left: 8px; }
 .px-option[aria-selected="true"]::before {
   content: ""; width: 12px; height: 18px; margin-right: 8px; background: currentColor;
@@ -142,7 +142,7 @@
 
 /* ---------- Dialogue box ---------- */
 .px-dialog { min-height: 112px; padding: 16px 20px 16px; cursor: pointer; }
-.px-dialog-text { position: relative; margin: 0; font-family: var(--font-body); font-size: 20px; line-height: 28px; text-wrap: pretty; }
+.px-dialog-text { position: relative; margin: 0; font-family: var(--font-body); font-size: 28px; line-height: 34px; text-wrap: pretty; }
 .px-ghost { visibility: hidden; }
 .px-typed { position: absolute; inset: 0; }
 .px-more {

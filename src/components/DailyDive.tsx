@@ -67,6 +67,7 @@ function formatPromptSentence(title: string): string {
 }
 
 interface DailyDiveProps {
+  autoStart?: boolean;
   onDistanceChange?: (distanceMeters: number) => void;
   onEncounterChange?: (encounter: RoundAnswer | null) => void;
   onCompanionStateChange?: (state: CompanionState) => void;
@@ -75,6 +76,7 @@ interface DailyDiveProps {
 }
 
 export function DailyDive({
+  autoStart = false,
   onDistanceChange,
   onEncounterChange,
   onCompanionStateChange,
@@ -88,7 +90,7 @@ export function DailyDive({
   );
 
   const [hydrated, setHydrated] = useState(false);
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(autoStart);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<RoundAnswer[]>([]);
   const [activeResult, setActiveResult] = useState<RoundAnswer | null>(null);

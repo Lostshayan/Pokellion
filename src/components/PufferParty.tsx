@@ -12,9 +12,9 @@ import {
   Users,
 } from 'lucide-react';
 import { PokemonInput } from '@/components/PokemonInput';
+import { PxBox, PxButton, TierBadge } from '@/components/px';
 import { getArtworkUrl, getSpriteUrl } from '@/lib/pokemon-db';
 import { PROMPT_BANK, getValidMatches } from '@/lib/prompts';
-import { getDepthTier } from '@/lib/rarity';
 import { sound } from '@/lib/sound';
 import type { Pokemon, PromptDef } from '@/types/pokemon';
 
@@ -29,7 +29,6 @@ interface Player {
 type PartyPhase = 'setup' | 'playing' | 'spiked' | 'gameover';
 
 function pickPartyPrompt(excludeIds: Set<string>): PromptDef {
-  // Ensure plenty of valid answers for a multiplayer rally
   const rich = PROMPT_BANK.filter(
     (p) => !excludeIds.has(p.id) && getValidMatches(p).length >= 15
   );
@@ -127,7 +126,6 @@ export function PufferParty() {
     boomRef.current = handleBoom;
   }, [handleBoom]);
 
-  // Countdown tick
   useEffect(() => {
     if (phase !== 'playing') return;
     const id = setInterval(() => {
@@ -198,52 +196,50 @@ export function PufferParty() {
 
   if (phase === 'setup') {
     return (
-      <div className="space-y-6 rounded-3xl border border-cyan-400/25 bg-slate-900/80 p-6 shadow-2xl backdrop-blur-md">
+      <PxBox className="mx-auto max-w-2xl space-y-5 !p-6">
         <div className="flex items-center gap-4">
           <img
             src={getArtworkUrl(211)}
             alt="Qwilfish"
-            className="h-16 w-16 shrink-0 object-contain drop-shadow-[0_4px_12px_rgba(34,211,238,0.35)]"
+            className="h-16 w-16 shrink-0 object-contain"
           />
           <div>
-            <h2 className="text-2xl font-black text-white">Qwilfish Party</h2>
-            <p className="text-sm text-slate-300">
-              Pass-and-play! Name a valid, unrepeated Pokémon before the
-              ticking Qwilfish spikes you.
+            <h2 className="text-3xl font-bold text-[var(--bone)]">
+              Qwilfish Party
+            </h2>
+            <p className="text-xl text-[var(--bone-dim)]">
+              Pass-and-play! Name a valid, unrepeated Pokémon before Qwilfish
+              spikes you.
             </p>
           </div>
         </div>
 
         {/* Players */}
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-cyan-300 uppercase">
+            <span className="px-label inline-flex items-center gap-2 text-[var(--ball-yellow)]">
               <Users className="h-4 w-4" />
-              Trainers ({playerNames.length}/8)
+              TRAINERS ({playerNames.length}/8)
             </span>
             {playerNames.length < 8 && (
-              <button
-                type="button"
+              <PxButton
                 onClick={() =>
                   setPlayerNames((prev) => [
                     ...prev,
                     `Trainer ${prev.length + 1}`,
                   ])
                 }
-                className="inline-flex items-center gap-1 rounded-full border border-cyan-400/40 bg-cyan-400/15 px-3 py-1 text-xs font-bold text-cyan-200 hover:bg-cyan-400/25"
+                className="!inline-flex !items-center !gap-1 !px-3 !py-1 !text-lg"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-4 w-4" />
                 Add Trainer
-              </button>
+              </PxButton>
             )}
           </div>
 
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             {playerNames.map((name, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-2 rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2"
-              >
+              <div key={idx} className="flex items-center gap-2">
                 <input
                   type="text"
                   value={name}
@@ -255,19 +251,18 @@ export function PufferParty() {
                     );
                   }}
                   aria-label={`Trainer ${idx + 1} name`}
-                  className="w-full bg-transparent text-sm font-semibold text-white focus:outline-none"
+                  className="px-input !py-2 !text-xl"
                 />
                 {playerNames.length > 2 && (
-                  <button
-                    type="button"
+                  <PxButton
                     onClick={() =>
                       setPlayerNames((prev) => prev.filter((_, i) => i !== idx))
                     }
                     aria-label="Remove trainer"
-                    className="text-slate-500 hover:text-rose-400"
+                    className="!px-2.5 !py-2"
                   >
                     <Trash2 className="h-4 w-4" />
-                  </button>
+                  </PxButton>
                 )}
               </div>
             ))}
@@ -277,63 +272,53 @@ export function PufferParty() {
         {/* Settings */}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-bold tracking-wider text-slate-400 uppercase">
-              Lives per Trainer
-            </label>
+            <div className="px-label text-[var(--bone-dim)]">
+              LIVES PER TRAINER
+            </div>
             <div className="mt-2 flex gap-2">
               {[2, 3, 5].map((l) => (
-                <button
+                <PxButton
                   key={l}
-                  type="button"
+                  go={startingLives === l}
                   onClick={() => setStartingLives(l)}
-                  className={`flex-1 rounded-xl border py-2 text-sm font-bold transition ${
-                    startingLives === l
-                      ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
-                      : 'border-white/10 bg-slate-950/50 text-slate-300 hover:bg-white/5'
-                  }`}
+                  className="flex-1 !py-1.5"
                 >
-                  {l} ❤️
-                </button>
+                  {l} ♥
+                </PxButton>
               ))}
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold tracking-wider text-slate-400 uppercase">
-              Fuse Speed
-            </label>
+            <div className="px-label text-[var(--bone-dim)]">FUSE SPEED</div>
             <div className="mt-2 flex gap-2">
               {[
-                { label: '10s Fast', val: 10 },
-                { label: '15s Normal', val: 15 },
-                { label: '22s Chill', val: 22 },
+                { label: '10s', val: 10 },
+                { label: '15s', val: 15 },
+                { label: '22s', val: 22 },
               ].map((opt) => (
-                <button
+                <PxButton
                   key={opt.val}
-                  type="button"
+                  go={turnSeconds === opt.val}
                   onClick={() => setTurnSeconds(opt.val)}
-                  className={`flex-1 rounded-xl border py-2 text-xs font-bold transition sm:text-sm ${
-                    turnSeconds === opt.val
-                      ? 'border-cyan-400 bg-cyan-400/20 text-cyan-200'
-                      : 'border-white/10 bg-slate-950/50 text-slate-300 hover:bg-white/5'
-                  }`}
+                  className="flex-1 !py-1.5"
                 >
                   {opt.label}
-                </button>
+                </PxButton>
               ))}
             </div>
           </div>
         </div>
 
-        <button
-          type="button"
+        <PxButton
+          go
           onClick={startMatch}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 py-3.5 text-base font-black text-slate-950 shadow-lg transition hover:brightness-110 active:scale-[0.99]"
+          className="flex w-full items-center justify-center gap-2 !py-3 !text-2xl"
         >
           <Play className="h-5 w-5 fill-current" />
           Start Qwilfish Party
-        </button>
-      </div>
+        </PxButton>
+      </PxBox>
     );
   }
 
@@ -344,19 +329,19 @@ export function PufferParty() {
     )[0];
 
     return (
-      <div className="animate-fade-in space-y-6 rounded-3xl border border-amber-400/35 bg-slate-900/85 p-8 text-center shadow-2xl backdrop-blur-md">
-        <Crown className="mx-auto h-12 w-12 text-amber-300" />
-        <h2 className="text-3xl font-black text-white">
+      <PxBox className="mx-auto max-w-xl space-y-5 !p-7 text-center">
+        <Crown className="mx-auto h-12 w-12 text-[var(--ball-yellow)]" />
+        <h2 className="text-4xl font-bold text-[var(--bone)]">
           {winner.name} Wins!
         </h2>
-        <p className="text-sm text-slate-300">
+        <p className="text-xl text-[var(--bone-dim)]">
           Last Trainer standing after surviving the Qwilfish spikes!
         </p>
 
         {deepestPlayer?.bestPokemon && (
-          <div className="mx-auto max-w-sm rounded-2xl border border-white/10 bg-slate-950/60 p-4">
-            <div className="text-xs font-bold tracking-wider text-fuchsia-300 uppercase">
-              Deepest Cut Award
+          <PxBox well className="mx-auto max-w-sm">
+            <div className="px-label text-[var(--ball-yellow)]">
+              DEEPEST CUT AWARD
             </div>
             <div className="mt-2 flex items-center justify-center gap-3">
               <img
@@ -367,112 +352,103 @@ export function PufferParty() {
                 className="h-11 w-11 object-contain [image-rendering:pixelated]"
               />
               <div className="text-left">
-                <div className="font-bold text-white">
+                <div className="text-xl font-bold">
                   {deepestPlayer.name} — {deepestPlayer.bestPokemon.name}
                 </div>
-                <div className="font-mono text-xs text-amber-300">
-                  {deepestPlayer.bestRarity}% rarity
+                <div className="px-label text-[var(--ball-yellow)]">
+                  {deepestPlayer.bestRarity * 10}M
                 </div>
               </div>
             </div>
-          </div>
+          </PxBox>
         )}
 
         <div className="flex flex-wrap justify-center gap-3">
-          <button
-            type="button"
+          <PxButton
+            go
             onClick={startMatch}
-            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3 font-bold text-slate-950 shadow-lg hover:brightness-110"
+            className="inline-flex items-center gap-2"
           >
             <RotateCcw className="h-4 w-4" />
             Play Again
-          </button>
-          <button
-            type="button"
-            onClick={() => setPhase('setup')}
-            className="rounded-2xl border border-white/15 bg-white/5 px-5 py-3 font-semibold text-slate-200 hover:bg-white/10"
-          >
-            Change Trainers
-          </button>
+          </PxButton>
+          <PxButton onClick={() => setPhase('setup')}>Change Trainers</PxButton>
         </div>
-      </div>
+      </PxBox>
     );
   }
 
   const activePlayer = players[activePlayerIdx];
   const urgent = timeLeft <= 5;
   const qwilfishScale =
-    phase === 'playing' ? 1 + ((turnSeconds - timeLeft) / turnSeconds) * 0.28 : 1;
+    phase === 'playing'
+      ? 1 + ((turnSeconds - timeLeft) / turnSeconds) * 0.25
+      : 1;
 
   return (
-    <div className="space-y-5">
+    <div className="mx-auto max-w-2xl space-y-4">
       {/* Player Roster */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {players.map((p, idx) => {
           const isActive = idx === activePlayerIdx && phase === 'playing';
           const dead = p.lives <= 0;
           return (
-            <div
+            <PxBox
               key={p.id}
-              className={`rounded-2xl border px-3 py-2.5 transition-all ${
-                dead
-                  ? 'border-white/5 bg-slate-950/40 opacity-45'
-                  : isActive
-                    ? 'border-amber-300 bg-amber-400/15 ring-2 ring-amber-300/40'
-                    : 'border-white/10 bg-slate-900/60'
+              well={!isActive}
+              className={`!px-3 !py-2 ${dead ? 'opacity-40' : ''} ${
+                isActive ? 'outline-2 outline-[var(--ball-yellow)]' : ''
               }`}
             >
-              <div className="truncate text-sm font-bold text-white">
-                {p.name}
-              </div>
+              <div className="truncate text-lg font-bold">{p.name}</div>
               <div className="mt-1 flex items-center gap-1">
                 {Array.from({ length: startingLives }).map((_, i) => (
                   <Heart
                     key={i}
-                    className={`h-3.5 w-3.5 ${
+                    className={`h-4 w-4 ${
                       i < p.lives
-                        ? 'fill-rose-400 text-rose-400'
-                        : 'text-slate-600'
+                        ? 'fill-[#c92d35] text-[#c92d35]'
+                        : 'text-[var(--bone-dim)]/30'
                     }`}
                   />
                 ))}
               </div>
-            </div>
+            </PxBox>
           );
         })}
       </div>
 
-      {/* Main Bomb / Prompt Card */}
-      <div className="rounded-3xl border border-cyan-400/25 bg-gradient-to-br from-slate-900/90 to-slate-950/90 p-6 shadow-2xl backdrop-blur-md">
+      {/* Main Bomb / Prompt Box */}
+      <PxBox className="!p-6">
         {phase === 'spiked' ? (
           <div className="py-4 text-center">
-            <Bomb className="mx-auto h-12 w-12 text-rose-400 animate-bounce" />
-            <h3 className="mt-3 text-2xl font-black text-rose-200">
+            <Bomb className="mx-auto h-12 w-12 animate-bounce text-[#ee7a7f]" />
+            <h3 className="mt-3 text-3xl font-bold text-[#ee7a7f]">
               KABOOM! {spikedPlayerName} got spiked!
             </h3>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-xl text-[var(--bone-dim)]">
               Lost 1 life. Pass the device to the next Trainer!
             </p>
-            <button
-              type="button"
+            <PxButton
+              go
               onClick={handleNextRoundAfterSpike}
-              className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3 font-bold text-slate-950 shadow-lg hover:brightness-110"
+              className="mt-5"
             >
-              Next Round
-            </button>
+              Continue
+            </PxButton>
           </div>
         ) : (
           <>
             <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
               <div>
-                <span className="rounded-full border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-200">
-                  {activePlayer?.name}&apos;s Turn!
+                <span className="px-label bg-[var(--ink)] px-2.5 py-1 text-[var(--ball-yellow)]">
+                  {activePlayer?.name.toUpperCase()}&apos;S TURN!
                 </span>
-                <h2 className="mt-3 text-2xl font-black text-white sm:text-3xl">
+                <h2 className="mt-3 text-3xl font-bold text-[var(--bone)]">
                   {prompt.title}
                 </h2>
                 {prompt.subtitle && (
-                  <p className="mt-1 text-sm text-slate-400">
+                  <p className="mt-1 text-lg text-[var(--bone-dim)]">
                     {prompt.subtitle}
                   </p>
                 )}
@@ -483,21 +459,19 @@ export function PufferParty() {
                   src={getArtworkUrl(211)}
                   alt="Ticking Qwilfish"
                   style={{ transform: `scale(${qwilfishScale})` }}
-                  className={`h-20 w-20 object-contain transition-transform duration-300 ${
-                    urgent ? 'drop-shadow-[0_0_18px_rgba(251,113,133,0.8)]' : ''
-                  }`}
+                  className="h-20 w-20 object-contain transition-transform duration-300"
                 />
                 <span
-                  className={`mt-1 font-mono text-lg font-black ${
-                    urgent ? 'text-rose-400 animate-pulse' : 'text-cyan-300'
+                  className={`px-label mt-1 text-base ${
+                    urgent ? 'animate-pulse text-[#ee7a7f]' : 'text-[var(--ball-yellow)]'
                   }`}
                 >
-                  {timeLeft}s
+                  {timeLeft}S
                 </span>
               </div>
             </div>
 
-            <div className="mt-6">
+            <div className="mt-5">
               <PokemonInput
                 onSubmitPokemon={handleSubmitPokemon}
                 errorMessage={errorMsg}
@@ -506,40 +480,33 @@ export function PufferParty() {
             </div>
           </>
         )}
-      </div>
+      </PxBox>
 
       {/* Rally Chain */}
       {chain.length > 0 && (
-        <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4">
-          <div className="mb-2 text-xs font-bold tracking-wider text-slate-400 uppercase">
-            Used This Round ({chain.length})
+        <PxBox well className="!p-3">
+          <div className="px-label mb-2 text-[var(--bone-dim)]">
+            USED THIS ROUND ({chain.length})
           </div>
           <div className="flex flex-wrap gap-2">
-            {chain.map((item, i) => {
-              const tier = getDepthTier(item.pokemon.rarity);
-              return (
-                <div
-                  key={`${item.pokemon.id}-${i}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-950/70 px-2.5 py-1 text-xs"
-                >
-                  <img
-                    src={getSpriteUrl(item.pokemon.id)}
-                    alt=""
-                    width={22}
-                    height={22}
-                    className="h-5 w-5 object-contain [image-rendering:pixelated]"
-                  />
-                  <span className="font-bold text-white">
-                    {item.pokemon.name}
-                  </span>
-                  <span className={`font-mono text-[10px] ${tier.colorClass}`}>
-                    {item.pokemon.rarity}%
-                  </span>
-                </div>
-              );
-            })}
+            {chain.map((item, i) => (
+              <div
+                key={`${item.pokemon.id}-${i}`}
+                className="inline-flex items-center gap-1.5 bg-[var(--slate)] px-2.5 py-1 text-base"
+              >
+                <img
+                  src={getSpriteUrl(item.pokemon.id)}
+                  alt=""
+                  width={22}
+                  height={22}
+                  className="h-5 w-5 object-contain [image-rendering:pixelated]"
+                />
+                <span className="font-bold">{item.pokemon.name}</span>
+                <TierBadge tierId={item.pokemon.rarity >= 90 ? 'krillion' : item.pokemon.rarity >= 75 ? 'abyssal' : item.pokemon.rarity >= 50 ? 'midnight' : item.pokemon.rarity >= 25 ? 'twilight' : 'surface'} size={1} />
+              </div>
+            ))}
           </div>
-        </div>
+        </PxBox>
       )}
     </div>
   );
